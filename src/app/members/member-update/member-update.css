@@ -1,0 +1,74 @@
+.page-container {
+  width: 100%;
+  padding: 0;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.form-card {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.form-section {
+  margin-bottom: 24px;
+}
+
+.form-section h2 {
+  margin-bottom: 16px;
+}
+
+/* Grid dos campos */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+/* Todos os campos ocupam a célula inteira */
+mat-form-field {
+  width: 100%;
+}
+
+/* Botões */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+/* Barra de carregamento */
+.page-container .mat-mdc-progress-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-radius: 8px 8px 0 0;
+}
+
+.loading-form {
+  pointer-events: none;
+  opacity: 0.7;
+  transition: opacity .2s ease;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions button {
+    width: 100%;
+  }
+
+}

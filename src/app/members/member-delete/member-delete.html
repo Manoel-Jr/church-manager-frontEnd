@@ -1,0 +1,25 @@
+<h2 mat-dialog-title class="dialog-title">
+  Confirmar exclusão
+</h2>
+
+<mat-dialog-content class="dialog-content">
+  <mat-icon class="warning-icon">warning</mat-icon>
+
+  <p class="message">
+    Tem certeza que deseja excluir este membro?
+  </p>
+
+  <small class="sub-message">
+    Esta ação não remove os dados do banco, apenas marca como excluído.
+  </small>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="dialog-actions">
+  <button mat-button (click)="onNo()">
+    Cancelar
+  </button>
+
+  <button mat-raised-button color="warn" (click)="onYes()">
+    Sim, excluir
+  </button>
+</mat-dialog-actions>

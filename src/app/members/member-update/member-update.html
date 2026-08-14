@@ -1,0 +1,205 @@
+<div class="page-container">
+
+  @if (loading) {
+    <mat-progress-bar
+      mode="indeterminate"
+      class="page-loader">
+    </mat-progress-bar>
+  }
+
+  <div class="page-header">
+    <div>
+      <h1>Editar Membro</h1>
+      <p>Atualize as informações cadastrais do membro.</p>
+    </div>
+  </div>
+
+  <mat-card class="form-card">
+
+    <mat-card-content>
+
+      <form
+        [formGroup]="form"
+        (ngSubmit)="onSubmit()">
+
+        <!-- DADOS PESSOAIS -->
+        <section class="form-section">
+
+          <h2>Dados Pessoais</h2>
+
+          <div class="form-grid">
+
+            <mat-form-field appearance="outline">
+              <mat-label>Nome Completo</mat-label>
+              <input matInput formControlName="fullName">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>E-mail</mat-label>
+              <input
+                matInput
+                type="email"
+                formControlName="email">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Telefone</mat-label>
+
+              <input
+                matInput
+                formControlName="phone"
+                placeholder="(83) 99999-9999"
+                (input)="formatPhone($event)">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Data de Nascimento</mat-label>
+
+              <input
+                matInput
+                [matDatepicker]="picker"
+                formControlName="birthDate">
+
+              <mat-datepicker-toggle
+                matIconSuffix
+                [for]="picker">
+              </mat-datepicker-toggle>
+
+              <mat-datepicker #picker></mat-datepicker>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Tipo de Membro</mat-label>
+
+              <mat-select formControlName="typeMember">
+                @for (type of memberTypes; track type) {
+                  <mat-option [value]="type">
+                    {{ type }}
+                  </mat-option>
+                }
+              </mat-select>
+
+            </mat-form-field>
+
+          </div>
+
+        </section>
+
+        <!-- INFORMAÇÕES MINISTERIAIS -->
+        <section class="form-section">
+
+          <h2>Informações Ministeriais</h2>
+
+          <div class="form-grid">
+
+            <mat-form-field appearance="outline">
+              <mat-label>Departamento</mat-label>
+
+              <mat-select formControlName="department">
+                @for (dept of departments; track dept) {
+                  <mat-option [value]="dept">
+                    {{ dept }}
+                  </mat-option>
+                }
+              </mat-select>
+
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Batizado?</mat-label>
+
+              <mat-select formControlName="baptized">
+                <mat-option value="sim">Sim</mat-option>
+                <mat-option value="nao">Não</mat-option>
+              </mat-select>
+
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Membro Ativo?</mat-label>
+
+              <mat-select formControlName="activeMember">
+                <mat-option value="sim">Sim</mat-option>
+                <mat-option value="nao">Não</mat-option>
+              </mat-select>
+
+            </mat-form-field>
+
+          </div>
+
+        </section>
+
+        <!-- ENDEREÇO -->
+        <section
+          class="form-section"
+          formGroupName="address">
+
+          <h2>Endereço</h2>
+
+          <div class="form-grid">
+
+            <mat-form-field appearance="outline">
+              <mat-label>CEP</mat-label>
+
+              <input
+                matInput
+                formControlName="cep"
+                (blur)="searchCep()">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Logradouro</mat-label>
+              <input matInput formControlName="logradouro">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Bairro</mat-label>
+              <input matInput formControlName="bairro">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Cidade</mat-label>
+              <input matInput formControlName="localidade">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>UF</mat-label>
+              <input matInput formControlName="uf">
+            </mat-form-field>
+
+          </div>
+
+        </section>
+
+        <!-- AÇÕES -->
+        <div class="form-actions">
+
+          <button
+            mat-stroked-button
+            type="button"
+            (click)="cancel()"
+            [disabled]="loading">
+
+            Cancelar
+
+          </button>
+
+          <button
+            mat-raised-button
+            color="primary"
+            type="submit"
+            [disabled]="loading || form.invalid">
+
+            Atualizar Membro
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </mat-card-content>
+
+  </mat-card>
+
+</div>

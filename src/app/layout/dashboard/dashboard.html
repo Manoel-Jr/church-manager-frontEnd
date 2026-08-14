@@ -1,0 +1,66 @@
+<div class="dashboard">
+
+  <div class="welcome-section">
+    <h1>Olá, seja bem-vindo! 👋</h1>
+    <p>Acompanhe os principais indicadores da sua igreja.</p>
+  </div>
+
+  <div class="stats">
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <mat-icon>groups</mat-icon>
+
+        <h2 *ngIf="!loading; else loadingTpl">
+          {{ membersCount }}
+        </h2>
+
+        <span>Membros</span>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <mat-icon>church</mat-icon>
+        <h2>412</h2>
+        <span>Congregados</span>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <mat-icon>cake</mat-icon>
+        <h2>12</h2>
+        <span>Aniversariantes</span>
+      </mat-card-content>
+    </mat-card>
+
+  </div>
+
+  <div class="dashboard-content">
+
+    <mat-card class="chart-card">
+
+      <mat-card-header>
+        <mat-card-title>Crescimento de Membros</mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        <canvas
+          baseChart
+          [data]="membersChartData"
+          [options]="chartOptions"
+          [type]="'line'">
+        </canvas>
+      </mat-card-content>
+
+    </mat-card>
+
+  </div>
+
+</div>
+
+
+<ng-template #loadingTpl>
+  <span>Carregando...</span>
+</ng-template>

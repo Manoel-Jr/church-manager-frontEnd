@@ -1,0 +1,33 @@
+<div class="sidebar">
+  <div class="logo-area">
+    <img src="/images/logo.png" alt="Logo Igreja">
+    <h2>Gestão da Igreja</h2>
+  </div>
+
+  <nav>
+    <a routerLink="/inicio"
+       routerLinkActive="active"
+       [routerLinkActiveOptions]="{ exact: true }">
+      <span class="menu-icon">🏠</span>
+      Início
+    </a>
+
+    <a routerLink="/eventos"
+       routerLinkActive="active">
+      <span class="menu-icon">📅</span>
+      Eventos
+    </a>
+
+    <a routerLink="/member/list"
+       routerLinkActive="active">
+      <span class="menu-icon">👥</span>
+      Membros
+    </a>
+
+    <a routerLink="/reports"
+       routerLinkActive="active">
+      <span class="menu-icon">📊</span>
+      Relatórios
+    </a>
+  </nav>
+</div>

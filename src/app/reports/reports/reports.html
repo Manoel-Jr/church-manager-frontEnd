@@ -1,0 +1,54 @@
+<div class="reports-grid">
+
+  <mat-card class="chart-card">
+    <mat-card-header>
+      <mat-card-title>Movimentação de Membros</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <canvas
+        baseChart
+        [data]="membersChartData"
+        [options]="chartOptions"
+        [type]="'line'">
+      </canvas>
+    </mat-card-content>
+  </mat-card>
+
+</div>
+
+<h2 class="section-title">Gerar Relatório de Membros</h2>
+
+<div class="export-grid">
+
+  <mat-card class="export-card">
+
+    <mat-icon class="pdf-icon">picture_as_pdf</mat-icon>
+
+    <h3>Relatório de Membros</h3>
+
+    <div class="filter-container">
+
+      <mat-form-field appearance="outline">
+        <mat-label>Data Inicial</mat-label>
+        <input matInput type="date">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Data Final</mat-label>
+        <input matInput type="date">
+      </mat-form-field>
+
+    </div>
+
+    <button
+      mat-raised-button
+      color="primary"
+      class="pdf-button"
+      (click)="generateMembersPdf()">
+      📄 Gerar PDF
+    </button>
+
+  </mat-card>
+
+</div>
